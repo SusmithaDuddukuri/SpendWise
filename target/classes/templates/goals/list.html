@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Goals')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Savings Goals</h1>
+        <a class="btn btn-success" th:href="@{/goals/new}"><i class="bi bi-plus-lg"></i> New Goal</a>
+    </div>
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${#lists.isEmpty(goals)}" class="card empty-state">
+        <i class="bi bi-trophy d-block"></i>
+        <p>No goals yet.</p>
+        <a class="btn btn-success" th:href="@{/goals/new}">Create one</a>
+    </div>
+    <div class="row g-3" th:unless="${#lists.isEmpty(goals)}">
+        <div class="col-md-6" th:each="g : ${goals}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="mb-0" th:text="${g.name}"></h5>
+                        <span th:if="${g.completed}" class="badge bg-success">Completed</span>
+                    </div>
+                    <p class="text-muted small" th:if="${g.description}" th:text="${g.description}"></p>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>
+                            INR <span th:text="${#numbers.formatDecimal(g.currentAmount, 1, 0)}"></span>
+                            /
+                            INR <span th:text="${#numbers.formatDecimal(g.targetAmount, 1, 0)}"></span>
+                        </span>
+                        <span th:text="${g.progressPercent} + '%'"></span>
+                    </div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" th:style="'width:' + ${g.progressPercent} + '%'"></div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <form th:action="@{/goals/{id}/add(id=${g.id})}" method="post" class="d-flex gap-1">
+                            <input type="number" step="0.01" min="0.01" name="amount" class="form-control form-control-sm" style="width:100px" placeholder="Add amount" required/>
+                            <button type="submit" class="btn btn-sm btn-outline-success">Add</button>
+                        </form>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/goals/{id}/edit(id=${g.id})}">Edit</a>
+                        <form th:action="@{/goals/{id}/delete(id=${g.id})}" method="post"
+                              onsubmit="return confirm('Delete this goal?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Del</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

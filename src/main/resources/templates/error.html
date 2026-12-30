@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card p-4 border-danger">
+                <h1 class="h4 text-danger mb-3">Something went wrong</h1>
+                <p th:if="${status}" class="mb-1"><strong>Status:</strong> <span th:text="${status}"></span></p>
+                <p th:if="${error}" class="mb-1"><strong>Error:</strong> <span th:text="${error}"></span></p>
+                <p th:if="${message}" class="mb-1"><strong>Message:</strong> <span th:text="${message}"></span></p>
+                <p th:if="${errorMessage}" class="mb-1"><strong>Detail:</strong> <span th:text="${errorMessage}"></span></p>
+                <p th:if="${errorType}" class="mb-1"><strong>Type:</strong> <span th:text="${errorType}"></span></p>
+                <pre th:if="${trace}" class="small bg-light p-3 mt-3" style="max-height:300px;overflow:auto" th:text="${trace}"></pre>
+                <div class="d-flex gap-2 mt-4">
+                    <a class="btn btn-success" th:href="@{/dashboard}">Dashboard</a>
+                    <a class="btn btn-outline-secondary" th:href="@{/}">Home</a>
+                    <a class="btn btn-outline-secondary" th:href="@{/login}">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

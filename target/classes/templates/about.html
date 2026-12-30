@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('About')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="mb-3">About SpendWise</h1>
+            <p class="lead text-muted">A real-world personal finance platform built with modern Java.</p>
+            <p>SpendWise demonstrates a production-style Spring Boot application with authentication, budgets, transactions, goals and clean responsive UI.</p>
+            <h4 class="mt-4">Stack</h4>
+            <ul>
+                <li>Java 17 · Spring Boot 3.4 · Spring Security</li>
+                <li>Spring Data JPA + H2 (swap to PostgreSQL easily)</li>
+                <li>Thymeleaf + Bootstrap 5</li>
+            </ul>
+            <a class="btn btn-success mt-3" th:href="@{/register}">Create an account</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

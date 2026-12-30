@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Budget')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card p-4">
+                <h1 class="h4 mb-4">Create Budget</h1>
+                <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+                <form th:action="@{/budgets}" th:object="${budgetRequest}" method="post">
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Year</label>
+                            <input type="number" class="form-control" th:field="*{year}" required/>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Month (1-12)</label>
+                            <input type="number" min="1" max="12" class="form-control" th:field="*{month}" required/>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount (₹) *</label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" th:field="*{amount}" required/>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category (optional)</label>
+                        <select class="form-select" th:field="*{categoryId}">
+                            <option value="">Overall monthly budget</option>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Notes</label>
+                        <input type="text" class="form-control" th:field="*{notes}"/>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <a class="btn btn-outline-secondary" th:href="@{/budgets}">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

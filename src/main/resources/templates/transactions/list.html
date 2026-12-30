@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Transactions')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Transactions</h1>
+        <a class="btn btn-success" th:href="@{/transactions/new}"><i class="bi bi-plus-lg"></i> Add</a>
+    </div>
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${#lists.isEmpty(transactions)}" class="card empty-state">
+        <i class="bi bi-inbox d-block"></i>
+        <p>No transactions yet.</p>
+        <a class="btn btn-success" th:href="@{/transactions/new}">Add your first</a>
+    </div>
+    <div class="card" th:unless="${#lists.isEmpty(transactions)}">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th class="text-end">Amount</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${transactions}">
+                    <td>
+                        <div class="fw-medium" th:text="${t.title}"></div>
+                        <small class="text-muted" th:if="${t.notes}" th:text="${t.notes}"></small>
+                    </td>
+                    <td th:text="${t.category != null ? t.category.name : '—'}"></td>
+                    <td th:text="${#temporals.format(t.transactionDate,'MMM d, yyyy')}"></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${t.type.name() == 'INCOME'} ? 'bg-success' : 'bg-danger'"
+                              th:text="${t.type}"></span>
+                    </td>
+                    <td class="text-end fw-semibold"
+                        th:classappend="${t.type.name() == 'INCOME'} ? 'income' : 'expense'">
+                        <span th:text="${t.type.name() == 'INCOME'} ? '+' : '-'"></span>
+                        INR <span th:text="${#numbers.formatDecimal(t.amount, 1, 2)}"></span>
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/transactions/{id}/edit(id=${t.id})}">Edit</a>
+                        <form th:action="@{/transactions/{id}/delete(id=${t.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this transaction?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Del</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
